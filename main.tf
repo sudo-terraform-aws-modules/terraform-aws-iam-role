@@ -64,3 +64,8 @@ moved {
   from = random_string.random_name
   to   = random_string.this
 }
+
+moved {
+  from = random_password.external_id
+  to   = random_password.this
+}
