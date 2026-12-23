@@ -19,7 +19,7 @@ variable "enabled" {
 variable "description" {
   type        = string
   description = "(optional) IAM role description."
-  default     = ""
+  default     = null
 }
 
 variable "path" {

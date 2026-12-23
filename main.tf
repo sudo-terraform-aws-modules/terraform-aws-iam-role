@@ -24,7 +24,7 @@ data "aws_iam_policy_document" "assume_role_policy" {
   }
 }
 
-resource "aws_iam_role" "role" {
+resource "aws_iam_role" "this" {
   count                = var.enabled ? 1 : 0
   name                 = local.role_name
   name_prefix          = var.name_prefix
@@ -39,12 +39,28 @@ resource "aws_iam_role" "role" {
 
 resource "aws_iam_role_policy_attachment" "custom" {
   count      = var.enabled ? length(var.custom_policy_arns) : 0
-  role       = aws_iam_role.role[0].name
+  role       = aws_iam_role.this[0].name
   policy_arn = var.custom_policy_arns[count.index]
 }
 
 resource "aws_iam_role_policy_attachment" "managed" {
   count      = var.enabled ? length(var.managed_policy_arns) : 0
-  role       = aws_iam_role.role[0].name
+  role       = aws_iam_role.this[0].name
   policy_arn = var.managed_policy_arns[count.index]
+}
+
+# Preserve state for consumers upgrading from 1.x.
+moved {
+  from = aws_iam_role.role
+  to   = aws_iam_role.this[0]
+}
+
+moved {
+  from = aws_iam_role_policy_attachment.user_defined_policies
+  to   = aws_iam_role_policy_attachment.custom
+}
+
+moved {
+  from = random_string.random_name
+  to   = random_string.this
 }

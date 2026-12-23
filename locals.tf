@@ -1,9 +1,9 @@
 locals {
-  role_name = var.name == null && var.name_prefix == null ? "sudo-${random_string.random_name[0].result}" : var.name
+  role_name = var.name == null && var.name_prefix == null ? "sudo-${random_string.this[0].result}" : var.name
 
-  check_condition  = var.condition != null && var.external_id != null ? tobool("condition and external_id are mutually exclusive — use condition to specify ExternalId explicitly") : true
+  check_condition  = var.condition != null && var.external_id != null ? tobool("condition and external_id are mutually exclusive; use condition to specify ExternalId explicitly") : true
   create_condition = var.condition == null && var.external_id == null ? true : false
-  external_id      = local.check_condition ? (local.create_condition ? random_password.external_id[0].result : var.external_id) : null
+  external_id      = local.check_condition ? (local.create_condition ? random_password.this[0].result : var.external_id) : null
 
   condition = var.condition != null ? var.condition : (
     local.create_condition ? [{
@@ -21,14 +21,14 @@ locals {
   ] : []
 }
 
-resource "random_string" "random_name" {
+resource "random_string" "this" {
   count   = var.enabled && var.name == null && var.name_prefix == null ? 1 : 0
   length  = 8
   special = false
   upper   = false
 }
 
-resource "random_password" "external_id" {
+resource "random_password" "this" {
   count   = var.enabled && local.create_condition ? 1 : 0
   length  = 16
   special = false
