@@ -1,19 +1,19 @@
 output "arn" {
-  value       = try(aws_iam_role.role[0].arn, "")
+  value       = try(aws_iam_role.this[0].arn, null)
   description = "IAM Role ARN"
 }
 
 output "name" {
-  value       = try(aws_iam_role.role[0].name, "")
+  value       = try(aws_iam_role.this[0].name, null)
   description = "IAM Role name"
 }
 
 output "path" {
-  value       = try(aws_iam_role.role[0].path, "")
+  value       = try(aws_iam_role.this[0].path, null)
   description = "IAM Role path"
 }
 
 output "unique_id" {
-  value       = try(aws_iam_role.role[0].unique_id, "")
+  value       = try(aws_iam_role.this[0].unique_id, null)
   description = "Stable and unique string identifying the IAM Role"
 }
